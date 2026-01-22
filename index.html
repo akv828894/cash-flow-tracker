@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cash Flow Tracker | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO / Meta -->
+  <meta name="description" content="A smart cash flow tracker to manage salary, expenses and balance using pure JavaScript." />
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <!-- APP LAYOUT -->
+  <main class="container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div>
+        <h1>Cash Flow Tracker</h1>
+        <p class="subtitle">
+          Track your income, monitor expenses, and stay in control of your money.
+        </p>
+      </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <section class="dashboard">
+
+      <!-- SALARY CARD -->
+      <section class="card salary-card">
+        <h2>Salary Overview</h2>
+
+        <div class="field">
+          <label for="salaryInput">Monthly Salary</label>
+          <input
+            type="number"
+            id="salaryInput"
+            placeholder="Enter your salary"
+          />
+        </div>
+
+        <button id="setSalaryBtn">Save Salary</button>
+        <button id="editSalaryBtn" style="display:none;">Edit Salary</button>
+
+
+        <div class="info-row">
+          <span>Current Salary</span>
+          <strong id="salaryDisplay">₹0</strong>
+        </div>
+      </section>
+
+      <!-- ADD EXPENSE -->
+      <section class="card expense-card">
+        <h2>Add New Expense</h2>
+
+        <div class="field">
+          <label for="expenseName">Expense Title</label>
+          <input
+            type="text"
+            id="expenseName"
+            placeholder="e.g. Rent, Food, fees"
+          />
+        </div>
+
+        <div class="field">
+          <label for="expenseAmount">Expense Amount</label>
+          <input
+            type="number"
+            id="expenseAmount"
+            placeholder="e.g. 1200"
+          />
+        </div>
+
+        <button id="addExpenseBtn">Add Expense</button>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="card summary-card">
+        <h2>Financial Summary</h2>
+
+        <div class="summary-item">
+          <span>Total Expenses</span>
+          <strong id="totalExpenses">₹0</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Remaining Balance</span>
+          <strong id="remainingBalance">₹0</strong>
+        </div>
+
+        <p class="summary-note">
+          Remaining balance updates automatically as you add or remove expenses.
+        </p>
+      </section>
+
+      <!-- EXPENSE LIST -->
+      <section class="card list-card">
+        <h2>Expense History</h2>
+
+        <ul id="expenseList" class="expense-list">
+          <!-- JS injects list items here -->
+        </ul>
+
+        <p id="emptyMessage" class="empty-text">
+          No expenses added yet. Start by adding one above.
+        </p>
+      </section>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>
+        Cash Flow Tracker • Built with HTML, CSS & Vanilla JavaScript
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
